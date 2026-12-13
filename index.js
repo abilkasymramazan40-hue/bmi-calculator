@@ -54,6 +54,14 @@ app.post('/calculate-bmi', (req, res) => {
     `));
   }
 
+  if (height > 3) {
+    return res.status(400).send(renderPage('Error', `
+      <div class="result error">
+        <p>Height must be in meters, for example 1.75</p>
+      </div>
+    `));
+  }
+
   const bmi = calculateBMI(weight, height);
   const category = getCategory(bmi);
 
